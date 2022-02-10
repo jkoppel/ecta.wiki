@@ -36,3 +36,17 @@ than
 In the former, it is very easy to identify that the two cases differ only in calling fun1 vs. fun2. The latter takes much more effort.
 
 This kind of code is great in any language, but Haskell lets you write programs short enough to make it worth it, even without good tools that really should exist to do it for you.
+
+# Sub-file grouping
+
+See https://us16.campaign-archive.com/?u=8b565c97b838125f69e75fb7f&id=98894575a9
+
+    ---------------------------------------------------------------
+    -------------- This is a major section of a file --------------
+
+    --------------------
+    ------- A minor section
+    --------------------
+
+    ------- Subsubsection
+
