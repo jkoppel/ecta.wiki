@@ -37,6 +37,21 @@ In the former, it is very easy to identify that the two cases differ only in cal
 
 This kind of code is great in any language, but Haskell lets you write programs short enough to make it worth it, even without good tools that really should exist to do it for you.
 
+
+## Specific valign directives
+
+Vertically align multiple import statements from the same package.
+
+E.g.: instead of
+
+    import Data.Map ( Map )
+    import qualified Data.Map as Map
+
+write
+
+    import           Data.Map ( Map )
+    import qualified Data.Map as Map
+
 # Sub-file grouping
 
 See https://us16.campaign-archive.com/?u=8b565c97b838125f69e75fb7f&id=98894575a9
