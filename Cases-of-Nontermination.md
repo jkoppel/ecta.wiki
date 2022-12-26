@@ -8,7 +8,7 @@ With a closer look, we observe that this non-termination problem can be caught b
 
 However, constraint descending does not fully solve the non-termination problem. We soon find a [different counterexample](https://github.com/jkoppel/ecta/blob/main/src/Application/TermSearch/Utils.hs#L162) to this fix and its reduction is shown as follows.
 
-![example2](https://user-images.githubusercontent.com/12727751/209498529-00cc7fc4-057c-48d8-a0bc-8e8d08346f1f.png)
+![example2](https://user-images.githubusercontent.com/12727751/209500670-44f8e4b6-0d47-45e1-83d5-db92da643a1c.png)
 
 If we analyze this ECTA with the same technique as mentioned above, we would not detect any anomaly in it. However, it leads to non-terminated tree reduction. Let us see how it goes into a loop with the current reduction algorithm. First, the constraint `0.0=1` on the left `Pair` edge is resolved and the node `n4` is copied to the left child of `Pair`. Then, the constraint `0.0=1.0` is resolved, which copies the whole node `n5` to the right `Pair` edge. Next, on the right `Pair` edge, the constraint `0=1` results in a copy of the node `n5` to its right child. Finally, the constraint `0.1=1.1` is handled and the node `n5` is copied to *the second child of the left* `Pair` edge. At this point, the ECTA looks very similar to the original one, but all children of the `Pair` edges changes from `n4` into `n5`, wrapping themselves with a `List` edge. This indicates that, if we perform the reduction in the same order again, the children of the `Pair` edges would be wrapped with another `List` edge and it goes into an infinite loop.
 
